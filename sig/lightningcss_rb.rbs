@@ -1,0 +1,16 @@
+module LightningcssRb
+  VERSION: String
+
+  class Error < StandardError
+  end
+
+  def self.parse: (String css) -> Hash[Symbol, untyped]
+  def self.to_css: (Hash[Symbol, untyped] | String ast, ?minify: bool) -> String
+  def self.transform: (String css, ?minify: bool) -> String
+  def self.minify: (String css) -> String
+
+  # Native primitives defined by the extension.
+  def self._parse: (String css) -> String
+  def self._to_css: (String ast_json, bool minify) -> String
+  def self._transform: (String css, bool minify) -> String
+end
