@@ -3,7 +3,7 @@ plugins:
   - rubocop-rake
 
 AllCops:
-  TargetRubyVersion: 3.2
+  TargetRubyVersion: 3.4
   NewCops: enable
 
 Style/StringLiterals:
@@ -11,3 +11,12 @@ Style/StringLiterals:
 
 Style/StringLiteralsInInterpolation:
   EnforcedStyle: double_quotes
+
+Style/Documentation:
+  Enabled: false
+
+Style/EmptyClassDefinition:
+  EnforcedStyle: class_new
+
+Style/ClassAndModuleChildren:
+  Enabled: false

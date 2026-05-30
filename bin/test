@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Run the test suite, a single file, or a single test by line number.
+#
+#   bin/test                                   # all tests
+#   bin/test -v                                # all tests, passing flags to minitest
+#   bin/test test/test_lightningcss_rb.rb      # a single file
+#   bin/test test/test_lightningcss_rb.rb:25   # the test defined at or above line 25
+#
+# A "file:line" argument runs only the test method whose `def test_...` is the
+# closest one at or above the given line (no minitest plugin required).
+
+root = File.expand_path("..", __dir__)
+Dir.chdir(root)
+
+spec = ARGV.first
+
+if spec.nil? || spec.start_with?("-")
+  files = Dir["test/**/test_*.rb"]
+  passthrough = ARGV
+else
+  path, line = spec.split(":", 2)
+  abort "No such test file: #{path}" unless File.file?(path)
+
+  files = [path]
+  passthrough = ARGV[1..]
+
+  if line
+    name = nil
+    File.foreach(path).with_index(1) do |text, lineno|
+      break if lineno > Integer(line)
+
+      name = Regexp.last_match(1) if text =~ /^\s*def\s+(test_\w+)/
+    end
+    abort "No test method found at or above line #{line} in #{path}" unless name
+    passthrough = ["-n", name, *passthrough]
+  end
+end
+
+loader = files.map { |f| "require #{File.expand_path(f).inspect}" }.join("; ")
+exec "bundle", "exec", "ruby", "-Itest:lib", "-e", loader, "--", *passthrough

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Run RuboCop, passing through any arguments (e.g. `bin/rubocop -a` to autocorrect).
+exec bundle exec rubocop "$@"

@@ -13,7 +13,7 @@ Gem::Specification.new do |spec|
                      "exposing CSS parsing (to an AST), transformation, and minification to Ruby."
   spec.homepage = "https://github.com/marcheiligers/lightningcss_rb"
   spec.license = "MIT"
-  spec.required_ruby_version = ">= 3.2.0"
+  spec.required_ruby_version = ">= 3.4.0"
   spec.required_rubygems_version = ">= 3.3.11"
 
   spec.metadata["allowed_push_host"] = "https://rubygems.org"

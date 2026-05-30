@@ -2,16 +2,25 @@
 
 require "json"
 require_relative "lightningcss_rb/version"
-require "lightningcss_rb/lightningcss_rb"
+require_relative "lightningcss_rb/error"
+require_relative "lightningcss_rb/unknown_error"
+require_relative "lightningcss_rb/ast"
+
+# Load the native extension. Precompiled gems ship a build per Ruby ABI under
+# lib/lightningcss_rb/<major.minor>/; source installs compile to lib/lightningcss_rb/.
+begin
+  RUBY_VERSION =~ /(\d+\.\d+)/
+  require_relative "lightningcss_rb/#{Regexp.last_match(1)}/lightningcss_rb"
+rescue LoadError
+  require_relative "lightningcss_rb/lightningcss_rb"
+end
 
 # Ruby bindings for the LightningCSS parser, transformer, and minifier.
 #
 # The native extension exposes the underlying LightningCSS AST as JSON; the
 # methods here wrap those primitives with a friendlier Ruby interface.
 module LightningcssRb
-  # Raised when LightningCSS fails to parse or serialize. The class itself is
-  # defined in the native extension; it is documented here for reference.
-  # class Error < StandardError; end
+  # Error is defined above so it is available before ast.rb loads.
 
   module_function
 
