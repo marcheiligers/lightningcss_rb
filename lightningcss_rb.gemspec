@@ -6,7 +6,7 @@ Gem::Specification.new do |spec|
   spec.name = "lightningcss_rb"
   spec.version = LightningcssRb::VERSION
   spec.authors = ["Marc Heiligers"]
-  spec.email = ["marc@eternal.co.za"]
+  spec.email = ["marc@fascination.works"]
 
   spec.summary = "Ruby bindings for LightningCSS, a fast CSS parser, transformer, and minifier."
   spec.description = "lightningcss_rb wraps the LightningCSS Rust library via a native extension, " \

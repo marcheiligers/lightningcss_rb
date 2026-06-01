@@ -20,3 +20,6 @@ Style/EmptyClassDefinition:
 
 Style/ClassAndModuleChildren:
   Enabled: false
+
+Style/NumericPredicate:
+  Enabled: false

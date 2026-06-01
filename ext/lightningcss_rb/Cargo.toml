@@ -2,7 +2,7 @@
 name = "lightningcss_rb"
 version = "0.1.0"
 edition = "2021"
-authors = ["Marc Heiligers <marc@eternal.co.za>"]
+authors = ["Marc Heiligers <marc@fascination.works>"]
 license = "MIT"
 publish = false
 

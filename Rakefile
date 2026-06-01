@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require "bundler/gem_tasks"
+
+Dir.glob("lib/tasks/**/*.rake").each { |f| load f }
 require "minitest/test_task"
 
 Minitest::TestTask.create
